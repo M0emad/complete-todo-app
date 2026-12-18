@@ -22,8 +22,11 @@ const addTodo = () => {
     done: false,
     created_at: new Date().getTime(),
   });
+  input_content.value = "";
 };
-
+const removeTodo = (todo) => {
+  todos.value = todos.value.filter((t) => t !== todo);
+};
 watch(
   todos,
   (newValue) => {
@@ -92,7 +95,23 @@ onMounted(() => {
     <section class="todo-list">
       <h3>Todo List</h3>
       <div class="list">
-        <div v-for="todo in todos_asc" :class="todo_item">ds</div>
+        <div
+          v-for="todo in todos_asc"
+          class="todo-item"
+          :class="{ done: todo.done }"
+        >
+          <label>
+            <input type="checkbox" v-model="todo.done" />
+            <span class="bubble" :class="todo.category"></span>
+          </label>
+
+          <div class="todo-content">
+            <input type="text" v-model="todo.content" />
+          </div>
+          <div class="actions">
+            <button class="delete" @click="removeTodo(todo)">Delete</button>
+          </div>
+        </div>
       </div>
     </section>
   </main>
